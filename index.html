@@ -60,6 +60,20 @@
     width:100%; max-height:220px; object-fit:cover; border-radius:12px; margin-bottom:16px; display:none;
   }
   .hidden{ display:none !important; }
+  /* ---- Theme tab ---- */
+  .theme-hint{ font-size:12.5px; color:var(--ink-dim); line-height:1.5; margin-bottom:14px; }
+  .theme-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+  .theme-opt{ position:relative; border:2px solid var(--card-line); background:var(--card); border-radius:16px; padding:10px; cursor:pointer; }
+  .theme-opt.selected{ border-color:var(--teal); background:var(--teal-dim); }
+  .theme-opt .tick{ display:none; position:absolute; top:10px; right:10px; width:22px; height:22px; border-radius:50%; background:var(--teal); color:#fff; font-size:13px; font-weight:700; align-items:center; justify-content:center; z-index:2; }
+  .theme-opt.selected .tick{ display:flex; }
+  .theme-name{ font-size:15px; font-weight:700; margin:10px 2px 2px; }
+  .theme-sub{ font-size:12px; color:var(--ink-dim); margin:0 2px 2px; }
+  .theme-thumb{ position:relative; overflow:hidden; width:100%; height:150px; border-radius:12px; background:linear-gradient(#C3D8EE,#93B4DE); border:1px solid var(--card-line); }
+  .theme-thumb .tt-logo{ position:absolute; left:50%; margin-left:-17px; top:10px; width:34px; height:34px; border-radius:8px; background:var(--teal); opacity:.85; }
+  .theme-thumb .tt-card{ position:absolute; left:12px; right:12px; top:52px; height:62px; border-radius:10px; background:var(--card); border:1px solid var(--card-line); }
+  .theme-thumb .tt-card i{ display:block; margin:8px 8px 0; height:8px; border-radius:4px; background:#EDF3FA; }
+  .theme-thumb .tt-card b{ display:block; margin:8px 8px 0; height:12px; border-radius:6px; background:var(--teal); }
   .list-item{
     display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--card-line);
     font-size:13.5px;
@@ -141,6 +155,21 @@
   <div id="tabRow" class="tab-row hidden">
     <button id="tabAddBtn" class="tab-btn active" type="button">➕ Add Checkpoint</button>
     <button id="tabReportBtn" class="tab-btn" type="button">📊 Report</button>
+    <button id="tabThemeBtn" class="tab-btn" type="button">🎨 เลือกธีม</button>
+  </div>
+
+  <!-- THEME TAB -->
+  <div id="themeCard" class="card hidden">
+    <div style="font-size:16px; font-weight:700; margin-bottom:4px;">ธีมของหน้าผู้เล่น</div>
+    <div class="theme-hint">เลือกได้เฉพาะแอดมิน ผู้เล่นเปลี่ยนเองไม่ได้ ธีมใหม่มีผลตอนผู้เล่นเปิดหน้าครั้งถัดไป และไม่เปลี่ยนกลางเกม ผู้เล่นที่เพิ่งเปิดหน้าไปไม่เกิน 15 นาทีอาจเห็นธีมใหม่ช้ากว่านั้น (เครื่องจำธีมไว้ชั่วคราวเพื่อลดภาระระบบ)</div>
+    <div class="theme-grid">
+      <div class="theme-opt" data-theme="normal"><div class="tick">&#10003;</div><div class="theme-thumb"><div class="tt-logo"></div><div class="tt-card"><i></i><i></i><b></b></div></div><div class="theme-name">ธีมปกติ</div><div class="theme-sub">สีฟ้าเดิม ไม่มีของประดับ</div></div>
+      <div class="theme-opt" data-theme="halloween"><div class="tick">&#10003;</div><div class="theme-thumb"><div class="tt-logo"></div><div class="tt-card"><i></i><i></i><b></b></div><svg aria-hidden="true" viewBox="0 0 100 100" style="position:absolute;top:0;left:0;width:34px;height:34px"><path d="M0 0 L100 0 M0 0 L0 100 M0 0 L80 80 M0 0 L100 40 M0 0 L40 100 M30 0 Q22 22 0 30 M58 0 Q46 46 0 58 M86 0 Q70 70 0 86" stroke="#6F86A3" stroke-width="1.2" fill="none" opacity="0.65"/></svg><div style="position:absolute;left:0;right:0;bottom:0"><svg style="display:block;width:100%;height:auto" aria-hidden="true" viewBox="0 0 390 100"><path d="M0 92 Q100 84 200 90 T390 88 V100 H0Z" fill="#2B3F5C"/><path d="M50 94 C54 72 50 58 54 40 L61 40 C58 58 63 72 66 94Z" fill="#2B3F5C"/><path d="M56 58 C44 52 34 48 22 32 M56 50 C66 44 78 40 90 26 M54 64 C42 64 30 62 16 56 M59 44 C61 32 59 24 63 10 M61 60 C73 58 86 58 100 50 M24 38 C20 34 18 30 18 24 M88 30 C92 28 96 24 98 18" stroke="#2B3F5C" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="152" y="52" width="72" height="42" fill="#2B3F5C"/><polygon points="146,54 188,24 230,54" fill="#2B3F5C"/><rect x="160" y="30" width="7" height="16" fill="#2B3F5C"/><rect x="202" y="32" width="22" height="30" fill="#2B3F5C"/><polygon points="198,34 213,10 228,34" fill="#2B3F5C"/><rect x="162" y="62" width="12" height="14" fill="#FFD54A"/><rect x="196" y="62" width="12" height="14" fill="#FFD54A"/><circle cx="213" cy="46" r="4" fill="#FFD54A"/><path d="M180 94 V80 Q185 72 190 80 V94Z" fill="#FFD54A" opacity="0.55"/><g transform="translate(300 46) scale(0.58)"><path d="M50 18 C20 10 4 34 8 58 C12 80 34 88 50 84 C66 88 88 80 92 58 C96 34 80 10 50 18Z" fill="#FF8A1F"/><path d="M50 18 C38 30 36 70 50 84 C64 70 62 30 50 18Z" fill="#E66F00"/><path d="M46 20 C46 10 50 6 56 4 L58 10 C54 12 54 16 54 20Z" fill="#6DBF45"/><path d="M28 48 L40 48 L34 36Z M60 48 L72 48 L66 36Z" fill="#12263A"/><path d="M32 60 L40 67 L46 60 L54 60 L60 67 L68 60 L64 74 L36 74Z" fill="#12263A"/></g><g transform="translate(262 70) scale(0.3)"><path d="M50 18 C20 10 4 34 8 58 C12 80 34 88 50 84 C66 88 88 80 92 58 C96 34 80 10 50 18Z" fill="#FF8A1F"/><path d="M50 18 C38 30 36 70 50 84 C64 70 62 30 50 18Z" fill="#E66F00"/><path d="M46 20 C46 10 50 6 56 4 L58 10 C54 12 54 16 54 20Z" fill="#6DBF45"/><path d="M28 48 L40 48 L34 36Z M60 48 L72 48 L66 36Z" fill="#12263A"/><path d="M32 60 L40 67 L46 60 L54 60 L60 67 L68 60 L64 74 L36 74Z" fill="#12263A"/></g></svg></div></div><div class="theme-name">ธีมฮาโลวีน</div><div class="theme-sub">สีเดิม + ของประดับ</div></div>
+    </div>
+    <div id="themeCurrent" class="gps-box">ธีมที่ผู้เล่นเห็นตอนนี้: กำลังโหลด...</div>
+    <div id="themeError" class="msg error"></div>
+    <div id="themeSuccess" class="msg success"></div>
+    <button id="themeSaveBtn" class="btn-primary" type="button" disabled>บันทึกธีม</button>
   </div>
 
   <!-- ADD CHECKPOINT FORM -->
@@ -319,6 +348,8 @@
     formCard.classList.remove("hidden");
     listCard.classList.remove("hidden");
     reportCard.classList.add("hidden");
+    document.getElementById("themeCard").classList.add("hidden");
+    document.getElementById("tabThemeBtn").classList.remove("active");
   });
 
   document.getElementById("tabReportBtn").addEventListener("click", () => {
@@ -327,6 +358,8 @@
     formCard.classList.add("hidden");
     listCard.classList.add("hidden");
     reportCard.classList.remove("hidden");
+    document.getElementById("themeCard").classList.add("hidden");
+    document.getElementById("tabThemeBtn").classList.remove("active");
     loadPlayers();
   });
 
@@ -1277,6 +1310,98 @@
       exportBtn.textContent = originalLabel;
     }
   }
+
+  // ---------- THEME TAB: เลือกธีมหน้าผู้เล่น ----------
+  const THEME_LABELS = { normal: "ธีมปกติ", halloween: "ธีมฮาโลวีน" };
+  let themeSaved = null;      // ธีมที่ผู้เล่นเห็นอยู่ตอนนี้ (ตามเซิร์ฟเวอร์)
+  let themeSelected = null;   // ธีมที่เลือกอยู่ในหน้านี้ (ยังไม่บันทึก)
+
+  function renderThemeUI() {
+    document.querySelectorAll(".theme-opt").forEach((el) => {
+      el.classList.toggle("selected", el.dataset.theme === themeSelected);
+    });
+    const cur = document.getElementById("themeCurrent");
+    cur.textContent = themeSaved
+      ? "ธีมที่ผู้เล่นเห็นตอนนี้: " + THEME_LABELS[themeSaved]
+      : "ธีมที่ผู้เล่นเห็นตอนนี้: อ่านไม่สำเร็จ (ลองกดแท็บนี้อีกครั้ง)";
+    const btn = document.getElementById("themeSaveBtn");
+    btn.disabled = !themeSelected || themeSelected === themeSaved;
+    btn.textContent = themeSelected && themeSelected !== themeSaved
+      ? "บันทึก" + THEME_LABELS[themeSelected]
+      : "บันทึกธีม";
+  }
+
+  function loadTheme() {
+    const cbName = "jsonp_theme_" + Math.random().toString(36).slice(2);
+    const script = document.createElement("script");
+    window[cbName] = (data) => {
+      delete window[cbName];
+      script.remove();
+      if (data && data.success && THEME_LABELS[data.theme]) {
+        themeSaved = data.theme;
+        if (!themeSelected) themeSelected = data.theme;
+      }
+      renderThemeUI();
+    };
+    script.onerror = () => { delete window[cbName]; script.remove(); renderThemeUI(); };
+    script.src = `${API_URL}?action=getTheme&callback=${cbName}&_=${Date.now()}`;
+    document.body.appendChild(script);
+  }
+
+  document.getElementById("tabThemeBtn").addEventListener("click", () => {
+    document.getElementById("tabThemeBtn").classList.add("active");
+    document.getElementById("tabAddBtn").classList.remove("active");
+    document.getElementById("tabReportBtn").classList.remove("active");
+    formCard.classList.add("hidden");
+    listCard.classList.add("hidden");
+    reportCard.classList.add("hidden");
+    document.getElementById("themeCard").classList.remove("hidden");
+    document.getElementById("themeError").style.display = "none";
+    document.getElementById("themeSuccess").style.display = "none";
+    themeSelected = null;
+    loadTheme();
+  });
+
+  document.querySelectorAll(".theme-opt").forEach((el) => {
+    el.addEventListener("click", () => {
+      themeSelected = el.dataset.theme;
+      document.getElementById("themeSuccess").style.display = "none";
+      renderThemeUI();
+    });
+  });
+
+  document.getElementById("themeSaveBtn").addEventListener("click", async () => {
+    const btn = document.getElementById("themeSaveBtn");
+    const errEl = document.getElementById("themeError");
+    const okEl = document.getElementById("themeSuccess");
+    errEl.style.display = "none";
+    okEl.style.display = "none";
+    if (!themeSelected) return;
+
+    btn.disabled = true;
+    btn.textContent = "กำลังบันทึก...";
+    try {
+      const fd = new FormData();
+      fd.append("action", "setTheme");
+      fd.append("adminCode", ADMIN_CODE);
+      fd.append("theme", themeSelected);
+      const res = await fetch(API_URL, { method: "POST", body: fd, signal: AbortSignal.timeout(30000) });
+      const data = await res.json();
+      if (!data.success) {
+        errEl.textContent = data.busy ? "ระบบกำลังมีผู้ใช้งานหนาแน่น กรุณาลองบันทึกอีกครั้ง" : (data.error || "บันทึกไม่สำเร็จ");
+        errEl.style.display = "block";
+      } else {
+        themeSaved = data.theme;
+        themeSelected = data.theme;
+        okEl.textContent = "บันทึกแล้ว ผู้เล่นจะเห็นธีมนี้ตอนเปิดหน้าครั้งถัดไป (อาจช้าได้ไม่เกิน 15 นาทีสำหรับผู้ที่เพิ่งเปิดหน้าไป)";
+        okEl.style.display = "block";
+      }
+    } catch (e) {
+      errEl.textContent = "เชื่อมต่อไม่สำเร็จ: " + e.message;
+      errEl.style.display = "block";
+    }
+    renderThemeUI();
+  });
 </script>
 </body>
 </html>
