@@ -62,7 +62,7 @@
   .hidden{ display:none !important; }
   /* ---- Theme tab ---- */
   .theme-hint{ font-size:12.5px; color:var(--ink-dim); line-height:1.5; margin-bottom:14px; }
-  .theme-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+  .theme-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:14px; }
   .theme-opt{ position:relative; border:2px solid var(--card-line); background:var(--card); border-radius:16px; padding:10px; cursor:pointer; }
   .theme-opt.selected{ border-color:var(--teal); background:var(--teal-dim); }
   .theme-opt .tick{ display:none; position:absolute; top:10px; right:10px; width:22px; height:22px; border-radius:50%; background:var(--teal); color:#fff; font-size:13px; font-weight:700; align-items:center; justify-content:center; z-index:2; }
